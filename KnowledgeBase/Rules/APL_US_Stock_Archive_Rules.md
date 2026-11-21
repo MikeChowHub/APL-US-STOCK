@@ -87,7 +87,9 @@ Archive Copy 後必須逐檔核對：
 
 全部一致才可寫入 `archive-manifest.json`，其 `Status` 必須為 `PASS`。任何 count、size、SHA-256 或路徑不一致都必須 fail-fast，且不得更新為 Daily Production Complete。
 
-Archive PASS 後必須更新 `Archive/index.md`。索引至少記錄日期、狀態、檔案數、總 bytes 與 manifest 路徑。
+新封存或恢復 `PENDING_INDEX` 時，索引核對後才以當下 UTC 記錄 `VerifiedUtc` 並發布 `PASS` manifest。重用既有 PASS 封存時保留原時間。
+
+發布 PASS manifest 前必須更新並核對 `Archive/index.md`。索引至少記錄日期、狀態、檔案數、總 bytes 與 manifest 路徑。
 
 Index schema is fixed:
 

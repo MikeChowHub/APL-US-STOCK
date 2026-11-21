@@ -198,10 +198,13 @@ try {
 
   $sameDatePending=Get-Content -Raw -Encoding UTF8 $manifestPath|ConvertFrom-Json
   $sameDatePending.Status='PENDING_INDEX'
+  $pendingVerifiedUtc = [datetimeoffset]::UtcNow.AddDays(-1)
+  $sameDatePending.VerifiedUtc = $pendingVerifiedUtc.ToString('o')
   Write-Text $manifestPath ($sameDatePending|ConvertTo-Json -Depth 10)
   Invoke-ExpectExit 'same-date-pending-resume' $archiveScript @('-RegressionTest','-SourceDatePath',$source,'-ScanDate',$ScanDate,'-FinalAuditPath',$audit,'-ArchiveRoot',$archiveRoot) 0
   $sameDateResumed=Get-Content -Raw -Encoding UTF8 $manifestPath|ConvertFrom-Json
   Add-Result 'same-date-pending-final-pass' ([string]$sameDateResumed.Status-ceq'PASS')
+  Add-Result 'same-date-resume-records-final-pass-time' ([datetimeoffset]$sameDateResumed.VerifiedUtc -gt $pendingVerifiedUtc)
 
   $unrelatedPendingDate='2040-01-05'
   $unrelatedPending=Join-Path $archiveRoot (Get-AplArchiveRelativeDatePath $unrelatedPendingDate)

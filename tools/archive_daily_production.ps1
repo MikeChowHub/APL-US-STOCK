@@ -185,6 +185,7 @@ if (Test-Path -LiteralPath $destination) {
     Assert-AplInventoryMatch $sourceInventory $actual 'Same-date pending Archive versus source'
     $indexPath = Update-And-VerifyIndex $ArchiveRoot $manifest $archivePolicy
     $manifest.Status = 'PASS'
+    $manifest.VerifiedUtc = [datetime]::UtcNow.ToString('o')
     Write-AplUtf8Atomic $manifestPath ($manifest | ConvertTo-Json -Depth 10) $destination | Out-Null
   } elseif ([string]$manifest.Status -eq 'PASS') {
     Assert-AplArchiveManifest $manifest $ScanDate 'PASS' $actual | Out-Null
@@ -227,6 +228,7 @@ try {
   Assert-AplArchiveManifest $provisional $ScanDate 'PENDING_INDEX' $actual | Out-Null
   $indexPath = Update-And-VerifyIndex $ArchiveRoot $provisional $archivePolicy
   $provisional.Status = 'PASS'
+  $provisional.VerifiedUtc = [datetime]::UtcNow.ToString('o')
   Write-AplUtf8Atomic $manifestPath ($provisional | ConvertTo-Json -Depth 10) $destination | Out-Null
   $finalManifest = Read-AplStrictJson $manifestPath $destination
   $finalActual = @(Get-AplArchiveInventory $destination -ExcludeManifest)

@@ -4,9 +4,11 @@
 
 同一日期、同一輸入類型，以使用者最後提供的檔案取代舊檔作本次輸入，兩部電腦一致適用。按使用者提交順序或可信收件時間判定先後，不按複製後修改時間或隨機檔名後綴猜測。保留較早原始檔及收件證據。Trigger A 的 dry-run 與 write-output 均使用 `-LatestInput`；同日新增股票即合併到正式名單，所有既有股票保留，較早交付驗證後留存 Archive，無須再次詢問。完成後同步 Git。此規則取代舊有同日新增股票一律拒絕的說明；日期倒退、資料損壞及 Git 分歧仍須處理實際原因。詳見執行規格第 7.3 節。
 
-## 每日 TradingView → Trigger A → Trigger C — 2026-10-07 起
+## TradingView → Trigger A → Trigger C｜手動交檔
 
-- 每日 Asia/Shanghai 下午 14:00，由本對話排程執行。
+- 每日下午 14:00（Asia/Shanghai）的掃描排程已於 2026-10-29 按使用者指示取消。由使用者提供當日檔案啟動，依下列步驟核對及處理。未收到當期來源時，沒有新正式榜單可封存。
+- 有榜單日期缺口時，按收件、Final Production Audit、Archive manifest 及索引逐階確認。未收齊來源則列明缺項。已有同日 Final Audit PASS 及完整正式產物時，先查 Archive 狀態並依原封存流程恢復，毋須重跑評分。交接以封存 PASS 時間對照報告截止時間。
+- 以下 TradingView 步驟供取得原始檔案。已收到可驗證的當日 CSV 時，直接從對應的檔案驗證及匯入步驟接續。
 - 連接或開啟 `https://www.tradingview.com/screener/wQ6xGU5d/`，確認為 `APL Breakout Screener`，重新整理頁面。
 - 開啟篩選器名稱選單，按 `Download results as CSV`，確認本次下載的當日 CSV。下載通知逾時時先檢查本次實際下載檔案，不能以舊檔代替。
 - 複製至 `work/trigger-a-inputs/YYYY-MM-DD/`，確認來源與副本 SHA-256 一致；依 `docs/TRIGGER_A_EXECUTION_SPECIFICATION.md` 先 dry-run，PASS 後 write-output。
@@ -16,9 +18,9 @@
 - 到 `https://www.tradingview.com/screener/YMSPlCDy/`，確認為 `Top Gainers`，Refresh，再 Download results as CSV。
 - 每日輸入應有三份真實下載 CSV：`APL Breakout Screener_YYYY-MM-DD*.csv`、`APL Breakout Screener Cumulative_YYYY-MM-DD*.csv`、`Top Gainers_YYYY-MM-DD*.csv`；TXT 另作上傳名單。保留原始下載檔，核對各自日期、欄位、內容及下載時間，複製到當日 managed intake 並驗證 SHA-256。三份未齊或累積名單未確認時，回報缺項，不標示整套完成。
 - 三份 CSV 收齊後，唯讀檢查 `F:/GitHub/APL/Global Trending Topics/KnowledgeBase/Outputs`，依有效日期資料夾選取不晚於 ScanDate 的最新一期 `canonical.md`，作新聞熱話來源。記錄來源日期、路徑及 SHA-256，複製為 Deep-Scan 當日 intake 的版本化快照並核對雜湊；不修改新聞專案，不建立兄弟專案執行依賴。若最新一期非當日，內部證據及交付狀態明示來源日期；缺失或不明確則回報，不捏造。
-- 本排程獲授權在當日 Cumulative CSV、Top Gainers CSV 及新聞快照齊備後執行 Trigger C，取代舊有每日流程只執行 Trigger A 的限制。Trigger A 本身的累積模式及禁止評分規則維持；必要 Trigger B 由 Trigger C 正式準備流程執行。
+- 處理 Trigger C 時，須齊備當日 Cumulative CSV、Top Gainers CSV 及新聞快照。必要 Trigger B 由 Trigger C 正式準備流程執行。Trigger A 的累積模式依下節及執行規格處理。
 - 依現行 `prepare_trigger_c_managed_inputs.ps1` Initialize → 本期編輯及原生素材 → Finalize，完成 Managed Input Preflight、Atomic Production、Final Production Audit 及 Archive 全部驗證。只有 `DailyProductionComplete=true` 且 `DailyProductionPublishable=true` 才回報正式報告完成；每次交付前檢查已保存的交付參考圖並交齊發布素材連結，另附三份 CSV 及累積 TXT。
-- 不交易、不對外發布。Git 僅依下列 Trigger A 跨電腦同步授權執行；文章、圖卡、每日輸入及其他修改不自動提交推送。同日重跑及衝突依現行工具保護處理；排程步驟失敗時保留已完成檔案，回報缺項，不聲稱整套完成。
+- 不交易、不對外發布。Git 僅依下列 Trigger A 跨電腦同步授權執行；文章、圖卡、每日輸入及其他修改不自動提交推送。同日重跑及衝突依現行工具保護處理；執行步驟失敗時保留已完成檔案，回報具體缺項。
 
 ## Trigger A 跨電腦 Git 同步 — 2026-10-29 修訂
 
