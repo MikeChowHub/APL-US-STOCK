@@ -2,9 +2,9 @@
     "SchemaVersion":  "APL Cumulative Watchlist Manifest v1.0",
     "AsOfDate":  "2026-12-14",
     "File":  "APL_Quant_Cumulative_Watchlist.txt",
-    "SymbolCount":  1011,
-    "Bytes":  4514,
-    "SHA256":  "E7F71D00DFE7E63BD822563CB8A6ECA65766DFE9993409456E4FC5EEDB4A5747",
+    "SymbolCount":  1000,
+    "Bytes":  4460,
+    "SHA256":  "D07F9336F34DD3CAF183B45A4D77B2D69F0B5628084FAFFF3F75E28AB31816A9",
     "SourceArchivePath":  "Archive/2026/07/2026-07-16/APL_Quant_Cumulative_Watchlist_2026-07-16.txt",
-    "UpdatedUtc":  "2026-12-14T09:26:26.2133680+00:00"
+    "UpdatedUtc":  "2026-12-14T09:48:49.1725312Z"
 }
